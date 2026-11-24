@@ -16,11 +16,10 @@
             $query ="INSERT INTO `$entity_name` ($cols) VALUES ($placeholder)";
             $stmt = $con->prepare($query);
             $stmt->execute($data);
-            echo $entity_name.' wurde erfolgreich eingefügt';
         }
         catch(Exception $e)
         {
-            echo $entity_name.' Fehler'.$e;
+            error_log($e);
         }
         $pdo->closeConnection();
     }
@@ -28,10 +27,8 @@
     // read()
     function loadFromDB($pdo,$entity_name,$foreignKeyName,$foreigenKeyId)
     {
-
         try
         {
- 
             $con = $pdo->connectToDb();
           
             $query="SELECT  *
@@ -44,19 +41,12 @@
             $stmt->execute();
             $stmt->setFetchMode(PDO::FETCH_CLASS | PDO::FETCH_PROPS_LATE, $class_name);
             $result = $stmt->fetch();
-
-            // var_dump($result);
-            
-           
             return $result;
         }
         catch(Exception $e)
         {
-            echo 'laden von '.$entity_name.' fehlgeschlagen'.$e;
-        }
-        // ob_end_flush();
-
-        
+            error_log($e);
+        } 
     }
 
     // update()
@@ -67,9 +57,7 @@
             
             $con = $pdo->connectToDb();
             $param =$data;
-            
-            
-            
+
             if($entity_name == 'customer_client')
             {
                 // Wird am ende des Querys eingefügt
@@ -92,11 +80,10 @@
             $stmt = $con->prepare($query);
             $stmt->execute($data);
 
-            echo $entity_name.' wurden aktualisiert.';
         }
         catch(Exception $e)
         {
-            echo 'Fehler beim aktualisieren von der '.$entity_name.' '.$e;
+            error_log($e);
         }
         $pdo->closeConnection();
     }
