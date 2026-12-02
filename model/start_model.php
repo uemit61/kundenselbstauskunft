@@ -33,7 +33,6 @@
             }
         }
 
-
         public function setTokenStatus()
         {
             
@@ -81,6 +80,7 @@
             }
             // Bei einem gebrauchtem Token wird die Login-Seite geöffnet,
             // sonst wird zur Registration weitergeleitet.
+            
             $this->view->render(!$tokUsed,$logo,$login_failed);
             die();
         }
