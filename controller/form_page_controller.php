@@ -59,14 +59,7 @@
 
                     $infoNumClients = $numberClients;
                 }
-                
-                // exit();
-                // var_dump($data['json_form_data']);
-                // $tdata['json_form_data'] = $datas[0][1];
-
-                // $tdata['page'] = $data['page'];
-                // var_dump($tdata);
-                // exit();
+            
 
                 for($i= 1; $i < $numberClients+1; $i++ )
                 {
@@ -100,8 +93,7 @@
         {
 
             $data['page'] = str_replace('form_','',$data['page']);
-            // var_dump($data);
-            // exit();
+            
 
             $main_id_name= str_replace('customer_','',$data['page']);
            
@@ -116,8 +108,6 @@
                 }
                 else
                 {
-                    // var_dump($main_id);
-                    // exit();
                     $arr=$arr+[$main_id_name.'_id' => $main_id ];
                     if($is_saved==0)
                         $arr = [$name.'_id' =>''] + $arr;
@@ -130,8 +120,6 @@
 
             if($is_saved==null || $is_saved== false)
             {
-                // var_dump($sortData);
-                // exit();
                 
                 if($data['page'] != null && $data['page']!='customer_client')
                 {
@@ -148,11 +136,6 @@
                 
                 $main_id= $this->model->getMain_id();
 
-                // var_dump($main_id.''.$this->model->getSaved_data());
-                // exit();
-
-                // var_dump($sortData);
-                // exit();
 
                 if($data['page'] != 'customer_client')
                 {
@@ -169,16 +152,10 @@
                 }
                 }
 
-                // var_dump($sortData);
-                // var_dump('44');
-                // exit();
-                
                 $this->model->createRecords($sortData);
             }
             else
             {
-                //  var_dump($sortData);
-                // exit();
                 $this->model->saveEntities($sortData);
             }
         }
